@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Experimento - Sensor de Movimento</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 19px;
+        }
+
+        nav {
+            background: #020617;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        section {
+            background: #1e293b;
+            margin: 25px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        h3 {
+            color: #a78bfa;
+            margin-top: 20px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .imagem {
+            width: 100%;
+            max-width: 700px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 12px;
+            border: 3px solid #334155;
+        }
+
+        .card {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .destaque {
+            border-left: 5px solid #3b82f6;
+            padding: 15px;
+            margin-top: 20px;
+            background: #172554;
+        }
+
+        .resultado {
+            text-align: center;
+            font-size: 20px;
+            color: #86efac;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #020617;
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav a {
+                display: block;
+                margin: 8px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🤖 Experimento: Sensor de Movimento</h1>
+        <p>Trabalho de Robótica</p>
+    </header>
+
+    <nav>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#sensor">Sensor</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#experimento">Experimento</a>
+        <a href="#resultado">Resultado</a>
+        <a href="#conclusao">Conclusão</a>
+    </nav>
+
+    <main>
+
+        <section id="objetivo">
+            <h2>🎯 Objetivo</h2>
+
+            <p>
+                O objetivo deste experimento é compreender o funcionamento
+                de um sensor de movimento e observar como ele consegue
+                detectar a presença ou o movimento de uma pessoa ou objeto.
+            </p>
+
+            <div class="destaque">
+                <strong>O que queremos descobrir?</strong>
+                <p>
+                    Queremos entender como o sensor identifica um movimento
+                    e como essa informação pode ser utilizada em projetos
+                    de robótica e automação.
+                </p>
+            </div>
+        </section>
+
+
+        <section id="sensor">
+            <h2>📡 Como funciona o sensor de movimento?</h2>
+
+            <p>
+                Um sensor de movimento é um dispositivo capaz de identificar
+                alterações no ambiente causadas pelo movimento de pessoas
+                ou objetos.
+            </p>
+
+            <p>
+                Em muitos projetos de robótica é utilizado o sensor
+                <strong>PIR (Passive Infrared)</strong>. Ele detecta
+                variações na radiação infravermelha emitida pelos corpos,
+                principalmente quando uma pessoa se movimenta diante do sensor.
+            </p>
+
+            <!-- COLOQUE SUA IMAGEM AQUI -->
+            <img src="imagens/sensor.jpg"
+                 alt="Sensor de movimento"
+                 class="imagem">
+
+            <div class="card">
+                <h3>🔎 O que acontece?</h3>
+
+                <p>
+                    Quando não existe movimento, o sensor permanece em seu
+                    estado normal. Quando uma pessoa passa em frente a ele,
+                    ocorre uma alteração na radiação infravermelha detectada.
+                </p>
+
+                <p>
+                    O sensor então envia um sinal elétrico para o circuito,
+                    que pode acionar um LED, buzzer, motor ou outro componente.
+                </p>
+            </div>
+        </section>
+
+
+        <section id="materiais">
+            <h2>🧰 Materiais utilizados</h2>
+
+            <ul>
+                <li>Sensor de movimento PIR</li>
+                <li>Placa Arduino</li>
+                <li>LED</li>
+                <li>Resistor</li>
+                <li>Protoboard</li>
+                <li>Fios jumper</li>
+                <li>Cabo USB</li>
+                <li>Computador</li>
+            </ul>
+
+            <!-- COLOQUE SUA FOTO DOS MATERIAIS AQUI -->
+            <img src="imagens/materiais.jpg"
+                 alt="Materiais utilizados no experimento"
+                 class="imagem">
+        </section>
+
+
+        <section id="experimento">
+            <h2>🔬 Realização do experimento</h2>
+
+            <h3>1. Montagem</h3>
+
+            <p>
+                Primeiro, o sensor de movimento foi conectado à placa
+                Arduino utilizando uma protoboard e fios jumper.
+            </p>
+
+            <h3>2. Programação</h3>
+
+            <p>
+                Depois da montagem, foi utilizado um programa para receber
+                o sinal enviado pelo sensor.
+            </p>
+
+            <h3>3. Teste</h3>
+
+            <p>
+                Após ligar o circuito, uma pessoa passou em frente ao sensor.
+                O sensor identificou a mudança e enviou um sinal para o Arduino.
+            </p>
+
+            <!-- COLOQUE SUA FOTO DA MONTAGEM AQUI -->
+            <img src="imagens/montagem.jpg"
+                 alt="Montagem do experimento"
+                 class="imagem">
+
+            <h3>4. Observação</h3>
+
+            <p>
+                Quando o movimento foi detectado, o LED conectado ao circuito
+                foi acionado. Quando não havia movimento, o LED permaneceu
+                desligado.
+            </p>
+        </section>
+
+
+        <section id="resultado">
+            <h2>📊 Resultado</h2>
+
+            <p>
+                Durante o experimento, foi possível observar que o sensor
+                consegue detectar movimentos e enviar essa informação para
+                o Arduino.
+            </p>
+
+            <div class="destaque resultado">
+                Movimento detectado → Sensor envia sinal → Arduino recebe → LED acende
+            </div>
+
+            <!-- COLOQUE SUA FOTO DO RESULTADO AQUI -->
+            <img src="imagens/resultado.jpg"
+                 alt="Resultado do experimento"
+                 class="imagem">
+        </section>
+
+
+        <section id="conclusao">
+            <h2>✅ Conclusão</h2>
+
+            <p>
+                Com este experimento, foi possível compreender de forma
+                prática o funcionamento de um sensor de movimento.
+            </p>
+
+            <p>
+                O sensor é capaz de detectar alterações no ambiente e
+                transformar essa informação em um sinal que pode ser
+                interpretado pelo Arduino.
+            </p>
+
+            <p>
+                Esse tipo de tecnologia é muito utilizado em sistemas de
+                segurança, iluminação automática, robôs e projetos de
+                automação residencial.
+            </p>
+
+            <a href="#top" class="botao">Voltar ao início ↑</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>🤖 Trabalho de Robótica</p>
+        <p>Experimento com Sensor de Movimento</p>
+    </footer>
+
+</body>
+</html>
